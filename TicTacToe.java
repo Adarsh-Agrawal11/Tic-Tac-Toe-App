@@ -1,37 +1,33 @@
-import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
 
-    static char playerSymbol;
-    static char computerSymbol;
-    static boolean isPlayerTurn;
+    static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        toss();
+        int slot = getUserInput();
+        System.out.println("You entered slot: " + slot);
     }
 
-    static void toss() {
-        Random rand = new Random();
-        int result = rand.nextInt(2); // 0 or 1
+    // UC3: Read slot input (1–9)
+    static int getUserInput() {
+        int slot;
 
-        if (result == 0) {
-            // Player starts
-            playerSymbol = 'X';
-            computerSymbol = 'O';
-            isPlayerTurn = true;
+        while (true) {
+            System.out.print("Enter a slot number (1-9): ");
+            
+            if (sc.hasNextInt()) {
+                slot = sc.nextInt();
 
-            System.out.println("You won the toss!");
-            System.out.println("You are X. You will start first.");
-
-        } else {
-            // Computer starts
-            computerSymbol = 'X';
-            playerSymbol = 'O';
-            isPlayerTurn = false;
-
-            System.out.println("Computer won the toss!");
-            System.out.println("Computer is X and will start first.");
-            System.out.println("You are O.");
+                if (slot >= 1 && slot <= 9) {
+                    return slot;
+                } else {
+                    System.out.println("Invalid input. Enter a number between 1 and 9.");
+                }
+            } else {
+                System.out.println("Invalid input. Please enter a number.");
+                sc.next(); // clear wrong input
+            }
         }
     }
 }
