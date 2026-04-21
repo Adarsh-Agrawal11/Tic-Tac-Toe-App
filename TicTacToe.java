@@ -15,20 +15,23 @@ public class TicTacToe {
 
         initializeBoard();   // UC1
         toss();              // UC2
-        printBoard();
 
-        int slot = getUserInput();      // UC3
-        int[] pos = getRowCol(slot);    // UC4
+        while (true) {
+            printBoard();
 
-        int row = pos[0];
-        int col = pos[1];
+            int slot = getUserInput();      // UC3
+            int[] pos = getRowCol(slot);    // UC4
 
-        // UC5 validation
-        if (isValidMove(row, col)) {
-            board[row][col] = playerSymbol;
-            System.out.println("Move accepted.");
-        } else {
-            System.out.println("Invalid move. Cell is occupied or out of bounds.");
+            int row = pos[0];
+            int col = pos[1];
+
+            // UC5 + UC6 combined properly
+            if (isValidMove(row, col)) {
+                placeMove(row, col, playerSymbol); // UC6
+                break;
+            } else {
+                System.out.println("Invalid move. Try again.");
+            }
         }
 
         printBoard();
@@ -99,22 +102,17 @@ public class TicTacToe {
         int index = slot - 1;
         int row = index / 3;
         int col = index % 3;
-
         return new int[]{row, col};
     }
 
     // UC5
     static boolean isValidMove(int row, int col) {
-        // boundary check
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
+        if (row < 0 || row > 2 || col < 0 || col > 2) return false;
+        return board[row][col] == '-';
+    }
 
-        // empty cell check
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+    // UC6 (CORE of this step)
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
