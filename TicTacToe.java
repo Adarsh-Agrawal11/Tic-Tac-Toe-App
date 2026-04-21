@@ -17,13 +17,24 @@ public class TicTacToe {
         toss();              // UC2
         printBoard();
 
-        int slot = getUserInput();     // UC3
-        int[] pos = getRowCol(slot);   // UC4
+        int slot = getUserInput();      // UC3
+        int[] pos = getRowCol(slot);    // UC4
 
-        System.out.println("Mapped to -> Row: " + pos[0] + ", Col: " + pos[1]);
+        int row = pos[0];
+        int col = pos[1];
+
+        // UC5 validation
+        if (isValidMove(row, col)) {
+            board[row][col] = playerSymbol;
+            System.out.println("Move accepted.");
+        } else {
+            System.out.println("Invalid move. Cell is occupied or out of bounds.");
+        }
+
+        printBoard();
     }
 
-    // UC1: Initialize board
+    // UC1
     static void initializeBoard() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -32,7 +43,6 @@ public class TicTacToe {
         }
     }
 
-    // UC1: Print board
     static void printBoard() {
         System.out.println("-------------");
         for (int i = 0; i < 3; i++) {
@@ -45,7 +55,7 @@ public class TicTacToe {
         }
     }
 
-    // UC2: Toss
+    // UC2
     static void toss() {
         int result = rand.nextInt(2);
 
@@ -62,12 +72,12 @@ public class TicTacToe {
         }
     }
 
-    // UC3: User input
+    // UC3
     static int getUserInput() {
         int slot;
 
         while (true) {
-            System.out.print("Enter a slot number (1-9): ");
+            System.out.print("Enter slot (1-9): ");
 
             if (sc.hasNextInt()) {
                 slot = sc.nextInt();
@@ -75,21 +85,36 @@ public class TicTacToe {
                 if (slot >= 1 && slot <= 9) {
                     return slot;
                 } else {
-                    System.out.println("Invalid range. Try again.");
+                    System.out.println("Invalid range.");
                 }
             } else {
-                System.out.println("Invalid input. Enter a number.");
-                sc.next(); // clear wrong input
+                System.out.println("Invalid input.");
+                sc.next();
             }
         }
     }
 
-    // UC4: Convert slot to row & col
+    // UC4
     static int[] getRowCol(int slot) {
         int index = slot - 1;
         int row = index / 3;
         int col = index % 3;
 
         return new int[]{row, col};
+    }
+
+    // UC5
+    static boolean isValidMove(int row, int col) {
+        // boundary check
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+
+        // empty cell check
+        if (board[row][col] != '-') {
+            return false;
+        }
+
+        return true;
     }
 }
